@@ -6,11 +6,12 @@ import {illuminate} from '../render/sky'
 import {stats,style} from './style'
 import {check} from './gates'
 import {hud} from '../ui/hud'
+import {screen} from '../ui/screens'
 let k
 const reset=()=>({...fresh(),...stats()})
-export let s=reset(),mode='run'
+export let s=reset(),mode='intro'
 controls(code=>{
-if(code==='KeyR'){s=reset();mode='run'}
+if(code==='KeyR'||code==='Enter'){s=reset();mode='run'}
 if(code==='Escape')mode=mode==='pause'?'run':mode==='run'?'pause':mode
 if(code==='blur'&&mode==='run')mode='pause'
 })
@@ -23,13 +24,16 @@ export function frame(dt){
 k=read()
 rest+=dt
 while(rest>=1/120){
-if(mode==='run'){event("tick",1/120);step(s,k,1/120,event);check(s)}
+if(mode==='intro'){s.t+=1/120;s.d=s.t*9;s.y=h(0,s.d);if(s.t>=6){mode='run';s=reset()}}else if(mode==='run'){event("tick",1/120);step(s,k,1/120,event);check(s)}
 rest-=1/120
 }
 hud(s,mode);pose(s);illuminate(s.x,s.y,s.d)
-chase(s,mode==="run"?dt:0)
+chase(s,mode==="run"?dt:0);screen(s,mode)
 
 }
 
 
 
+
+import {h} from '../terrain/slope'
+document.querySelector('section').onclick=()=>{s=reset();mode='run'}
