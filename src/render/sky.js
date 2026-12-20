@@ -62,5 +62,5 @@ renderer.render(quad,new T.OrthographicCamera(-1,1,1,-1,0,2))
 renderer.setRenderTarget(null)
 quad.geometry.dispose();quad.material.dispose()
 sky.material.uniforms={panorama:{value:target.texture}}
-sky.material.fragmentShader='varying vec3 v;uniform sampler2D panorama;void main(){gl_FragColor=texture2D(panorama,clamp(.5+v.xy/max(1.,-v.z)/vec2(5.2,3.2),0.,1.));}'
+sky.material.fragmentShader='varying vec3 v;uniform sampler2D panorama;void main(){gl_FragColor=texture2D(panorama,clamp(.5+v.xy/max(1.,-v.z)/vec2(5.2,3.2),0.,1.));gl_FragColor.rgb=pow(gl_FragColor.rgb,vec3(2.2));\n#include <colorspace_fragment>\n}'
 

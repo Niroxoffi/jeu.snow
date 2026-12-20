@@ -3,9 +3,11 @@ let last=performance.now()
 renderer.setAnimationLoop(now=>{
 const dt=Math.min(.08,(now-last)/1000)
 last=now
-adapt(dt);frame(dt);renderer.render(scene,camera)
+adapt(dt);frame(dt);broadcast(s);draw(s)
 document.querySelector('#load')?.remove()
 })
 import './game/start'
-import {frame} from './game/session'
+import {frame,s} from './game/session'
 import {adapt} from './core/quality'
+import {draw} from './render/speed'
+import {broadcast} from './render/jumbotron'

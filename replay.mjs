@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 export async function replay(p){
 const result=await p.evaluate(async()=>{
 const game=await import('/src/game/session.js')
-const {renderer,scene,camera}=await import('/src/core/view.js')
+const {draw}=await import('/src/render/speed.js');const {broadcast}=await import('/src/render/jumbotron.js');const {renderer,scene,camera}=await import('/src/core/view.js')
 renderer.setAnimationLoop(null)
 const key=(code,down=true)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code}))
 key('KeyR');key('Escape');game.frame(.05)
@@ -18,7 +18,7 @@ game.frame(.05)
 const s=game.s
 v=Math.max(v,s.v);air=Math.max(air,s.air)
 if(s.fall)crashes++
-if(i%25===0||game.mode==='end'){renderer.render(scene,camera);draws++;triangles=Math.max(triangles,renderer.info.render.triangles)}
+if(i%25===0||game.mode==='end'){broadcast(s);draw(s);draws++;triangles=Math.max(triangles,renderer.info.render.triangles)}
 }
 return {mode:game.mode,t:game.s.t,gates:game.s.gates,v,air,crashes,draws,triangles}
 })
