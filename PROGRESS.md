@@ -10,3 +10,4 @@ Suite 2 à 13 · piste, ambiance, jeu et recette.
 8 · Figures, switch, réceptions et multiplicateur FLOW
 9 · Portes, arrivée, chrono et HUD
 10 · Survol, départ et bilan par section
+11 · Mix Web Audio, volume et caméra de survol stabilisée

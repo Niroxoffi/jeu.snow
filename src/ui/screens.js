@@ -7,7 +7,7 @@ let last
 export function screen(s,mode){
 if(mode==='intro'){
 const f=Math.max(0,1-s.t/6)**2
-camera.position.x+=f*9;camera.position.y+=f*13;camera.position.z+=f*17
+camera.position.set(f*9,s.y+2.35+f*13,4.7-s.d+f*17)
 camera.lookAt(s.x,s.y+1.23,-s.d-2)
 renderer.domElement.style.opacity=Math.min(1,(6-s.t)*3)
 }

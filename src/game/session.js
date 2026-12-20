@@ -28,7 +28,7 @@ if(mode==='intro'){s.t+=1/120;s.d=s.t*9;s.y=h(0,s.d);if(s.t>=6){mode='run';s=res
 rest-=1/120
 }
 hud(s,mode);pose(s);illuminate(s.x,s.y,s.d)
-chase(s,mode==="run"?dt:0);screen(s,mode)
+chase(s,mode==="run"?dt:0);screen(s,mode);audio(s,mode)
 
 }
 
@@ -37,3 +37,4 @@ chase(s,mode==="run"?dt:0);screen(s,mode)
 
 import {h} from '../terrain/slope'
 document.querySelector('section').onclick=()=>{s=reset();mode='run'}
+import {audio} from '../audio/mix'

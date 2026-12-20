@@ -8,5 +8,6 @@ const p=await browser.newPage({viewport:{width:800,height:450}})
 for(const e of ['pageerror','console'])p.on(e,m=>{if(e==='pageerror'||m.type()==='error'){console.error(String(m.text?.()??m).slice(0,400));process.exitCode=1}})
 await p.goto(server.resolvedUrls.local[0])
 await p.waitForSelector('#load',{state:'detached',timeout:20000})
+if(+process.argv[2]>=11)await p.keyboard.press('Enter')
 await p.screenshot({path:'.qa/'+process.argv[2]+'.jpg'})
 }finally{await browser.close();await server.close()}
