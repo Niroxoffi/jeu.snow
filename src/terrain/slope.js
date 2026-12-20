@@ -13,7 +13,7 @@ const { sin, cos, exp, abs, max } = Math;
 export const center = (d) => 6 * sin(d * 0.025);
 export function h(x, d) {
   const a = x - center(d),
-    bank = max(0, abs(a) - 9);
+    bank = max(0, abs(a) - 36);
   let y =
     -0.34 * d +
     2 * sin(0.048 * d) +
@@ -24,13 +24,13 @@ export function h(x, d) {
     bank *
       bank *
       (0.0008 +
-        0.004 * exp(-(((d - 320) / 106) ** 2)) +
+        0.0012 * exp(-(((d - 320) / 106) ** 2)) +
         0.0006 * sin(0.04 * d) ** 2) +
-    bank * 0.05 * sin(x * 0.21 + d * 0.13);
+    bank * .028 * sin(x*.095+d*.043)+.013*max(0,abs(x)-146)**2;
   for (const lip of [146, 370, 526, 730, 933, 1130])
     if (abs(d - lip) < 32)
-      y += (lip === 526 ? 4.6 : 2.55) * exp(-(((d - lip) / 10) ** 2));
-  return y;
+      y += (lip === 526 ? 4.6 : 2.55) * exp(-(((d - lip) / 10) ** 2))*exp(-(((x-7*sin(lip))/15)**2));
+  return y+1.6*sin(x*.056)*sin(d*.046)+1.4*cos(x*.11+d*.09)*Math.min(1,abs(x)/38);
 }
 export function terrain() {
   const snow = new T.MeshStandardMaterial({ color: 0xfff9f1, roughness: 0.89 });
@@ -51,7 +51,7 @@ diffuseColor.rgb*=.95+.012*sin(ground.x*8.+sin(ground.z*2.))+.11*grain+step(.996
       );
   };
   for (let z = -64; z < 1370; z += 64) {
-    const g = new T.PlaneGeometry(144, 64, 144, 64).rotateX(-Math.PI / 2),
+    const g = new T.PlaneGeometry(448, 64, 448, 64).rotateX(-Math.PI / 2),
       p = g.attributes.position;
     for (let i = 0; i < p.count; i++)
       p.setY(i, h(p.getX(i), z + 32 - p.getZ(i)));

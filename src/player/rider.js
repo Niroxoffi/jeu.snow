@@ -117,7 +117,7 @@ export function pose({
   x,
   d,
   y,
-  switch: reverse,
+  switch: reverse,pitch,bank=0,
   turn = 0,
   spin = 0,
   flip = 0,
@@ -127,9 +127,9 @@ export function pose({
 }) {
   rider.position.set(x, y + 0.035, -d);
   rider.rotation.set(
-    Math.atan((h(x, d + 1) - h(x, d - 1)) / 2) + flip,
+    (pitch??-.27)+flip,
     (reverse ? -0.76 : 0.76) - turn * 0.8 + spin,
-    -0.12 * turn + Math.min(1, fall * 4) * 1.5,
+    bank-.12 * turn + Math.min(1, fall * 4) * 1.5,
     "XYZ",
   );
   body.rotation.set(

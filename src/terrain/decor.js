@@ -74,7 +74,7 @@ for (let z = 0; z < 1370; z += 80) {
         k = 0.53 + rand() * 0.83;
       const x =
         center(d) +
-        (i % 2 ? 1 : -1) * ((type === 2 ? 34 : forest ? 5 : 11) + rand() * 36);
+        (i % 2 ? 1 : -1) * ((type === 2 ? 34 : forest ? 5 : 11) + rand() ** 1.65 * 155);
       if (Math.abs(x) < 4) {
         mesh.setMatrixAt(i, new T.Matrix4().makeScale(0, 0, 0));
         continue;
@@ -91,7 +91,7 @@ for (let z = 0; z < 1370; z += 80) {
       );
       obj.updateMatrix();
       mesh.setMatrixAt(i, obj.matrix);
-      obstacles.push({ x, d, r: type === 2 ? 9 : type ? 2 * k : 0.63 * k });
+      obstacles.push({ x, d, name:type?"rocher":"tronc",top:obj.position.y+(type?obj.scale.y:8*k),r: type === 2 ? 8 : type ? 1.95 * k : .19*k+.18 });
     }
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.userData.chunk = z;

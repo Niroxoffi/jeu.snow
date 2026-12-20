@@ -1,7 +1,7 @@
 import { h, length } from "../terrain/slope";
-import { obstacles } from "../terrain/decor";
+import {support,impact,recover} from "./contact";
 export const fresh = () => ({
-  x: 0,
+  x: 0,pitch:-.27,bank:0,fade:0,
   d: 0,
   y: h(0, 0),
   v: 5.7,
@@ -16,14 +16,10 @@ export const fresh = () => ({
   flip: 0,
 });
 export function step(s, k, dt, event) {
-  s.t += dt;
+  s.t += dt;s.fade=Math.max(0,s.fade-dt*2);if(Math.abs(s.x)>169){s.exit=(s.exit||0)+dt;s.fade=Math.min(1,s.exit*2);if(s.exit>=.5){recover(s);s.exit=0}return}
   if (s.fall > 0) {
     s.fall = Math.max(0, s.fall - dt);
-    if (!s.fall) {
-      s.x = 0;
-      s.y = h(s.x, s.d);
-      s.v = 7;
-    }
+    if(!s.fall)recover(s)
     return;
   }
   const slope = (h(s.x, s.d - 1) - h(s.x, s.d + 1)) * 0.5;
@@ -59,10 +55,10 @@ export function step(s, k, dt, event) {
   const speed = Math.sqrt(Math.max(1, s.v * s.v - s.vx * s.vx));
   s.x += dt * s.vx;
   s.d = Math.min(length, s.d + dt * speed);
-  const floor = h(s.x, s.d);
+  const floor=support(s,dt);
   s.vy -= dt * 14;
   const next = s.y + s.vy * dt;
-  if (next > floor + (s.air ? 0 : 0.0015)) {
+  if (next > floor + (s.air ? 0 : 0.013)) {
     s.air += dt;
     s.y = next;
   } else {
@@ -72,15 +68,6 @@ export function step(s, k, dt, event) {
     s.air = 0;
     s.y = floor;
   }
-  if (
-    Math.abs(s.x) > 23 ||
-    obstacles.some(
-      (o) =>
-        Math.abs(o.d - s.d) < o.r &&
-        Math.hypot(o.x - s.x, o.d - s.d) < o.r &&
-        s.y - floor < 4,
-    )
-  )
-    event("crash");
+  const hit=impact(s,speed);if(hit){s.reason=hit;event("crash")}
   if (s.d >= length) event("finish");
 }

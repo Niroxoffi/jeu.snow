@@ -41,7 +41,7 @@ export function style(s, k, name, dt) {
     }
   }
   if (name === "air") {
-    s.spin += k.axis * dt * 4.8;
+    if(s.air>.18)s.spin += k.axis * dt * 4.8;
     if (k.flip) s.flip += dt * 5.6;
     s.grab = !!k.grab;
     s.held ||= s.grab;
@@ -57,7 +57,7 @@ export function style(s, k, name, dt) {
       Math.abs(s.spin - half * Math.PI),
       Math.abs(s.flip - full * 2 * Math.PI),
     );
-    if (error > 0.82) name = "crash";
+    s.angle=error*180/Math.PI;if(s.air>.32&&error>1.20){s.reason="rotation inachevée";name="crash"}else if(error>.8){s.v*=.91}
     else {
       if (s.air > 0.46) {
         const label = [

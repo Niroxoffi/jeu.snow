@@ -1,3 +1,4 @@
+import {debug} from "../ui/debug";import {recover} from "../physics/contact";
 import { chase } from "../render/chase";
 import { controls, read } from "../core/input";
 import { fresh, step } from "../physics/run";
@@ -12,7 +13,7 @@ const reset = () => ({ ...fresh(), ...stats() });
 export let s = reset(),
   mode = "intro";
 controls((code) => {
-  if (code === "KeyR" || code === "Enter") {
+  if(code==="KeyR"&&mode==="run"){recover(s);return}if (code === "KeyR" || code === "Enter") {
     s = reset();
     mode = "run";
   }
@@ -53,7 +54,7 @@ export function frame(dt) {
   illuminate(s.x, s.y, s.d);
   chase(s, mode === "run" ? dt : 0);
   screen(s, mode);
-  audio(s, mode);
+  debug(s);if(mode==="run")document.querySelector("canvas").style.opacity=1-s.fade;audio(s, mode);
 }
 
 import { h } from "../terrain/slope";

@@ -10,7 +10,7 @@ export async function replay(p) {
       window.dispatchEvent(
         new KeyboardEvent(down ? "keydown" : "keyup", { code }),
       );
-    key("KeyR");
+    key("Enter");
     key("Escape");
     game.frame(0.05);
     if (game.s.t !== 0) throw Error("pause");
@@ -20,8 +20,8 @@ export async function replay(p) {
     key("Space", false);
     game.frame(0.05);
     if (!game.s.air) throw Error("jump");
-    key("KeyR");
-    let v = 0,
+    key("Enter");
+    for(const x of [-1,0,1]){key("Enter");game.s.x=x;for(let i=0;i<1800&&game.mode==="run";i++){game.frame(.05);if(game.s.fall)throw Error(game.s.reason)}if(game.mode!=="end")throw Error("DNF")}key("Enter");let v = 0,
       air = 0,
       crashes = 0,
       draws = 0,
