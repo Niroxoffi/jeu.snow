@@ -1,0 +1,2 @@
+1 · Clone vide. 32 vues étudiées, vidéo absente. Horizon crème à gauche, pic bleu ardoise, brume, poudre ivoire, ombres longues à droite, sapins givrés. Rider bas centré, carreaux corail et marine, planche cyan. HUD blanc condensé italique, chrono gauche, style droite, vitesse bas droite, filets rouges.
+Suite 2 à 13 · piste, ambiance, jeu et recette.

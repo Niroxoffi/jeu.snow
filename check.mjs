@@ -1,0 +1,12 @@
+import {chromium} from 'playwright'
+import {createServer} from 'vite'
+const server=await createServer()
+await server.listen()
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+const p=await browser.newPage({viewport:{width:800,height:450}})
+for(const e of ['pageerror','console'])p.on(e,m=>{if(e==='pageerror'||m.type()==='error'){console.error(String(m.text?.()??m).slice(0,400));process.exitCode=1}})
+await p.goto(server.resolvedUrls.local[0])
+await p.waitForSelector('#load',{state:'detached',timeout:20000})
+await p.screenshot({path:'.qa/'+process.argv[2]+'.jpg'})
+}finally{await browser.close();await server.close()}
