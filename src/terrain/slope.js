@@ -58,7 +58,7 @@ diffuseColor.rgb*=.95+.012*sin(ground.x*8.+sin(ground.z*2.))+.11*grain+step(.996
     g.computeVertexNormals();
     const m = new T.Mesh(g, snow);
     m.position.z = -z - 32;
-    m.receiveShadow = true;
+    m.receiveShadow = true;m.userData.snow=z;
     scene.add(m);
   }
 }

@@ -102,7 +102,7 @@ for (let z = 0; z < 1370; z += 80) {
 
 export function cull(d) {
   for (const m of scene.children) {
-    const z = m.userData.chunk;
+    const tile=m.userData.snow;if(tile!=null)m.visible=tile>d-95&&tile<d+370;const z = m.userData.chunk;
     if (z != null) {
       m.visible = z > d - 105 && z < d + 215;
       m.castShadow = z < d + 65;

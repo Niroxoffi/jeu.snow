@@ -1,9 +1,10 @@
+import {mountains} from "./massifs";
 import * as T from "three";
 import { scene, renderer } from "../core/view";
 scene.fog = new T.FogExp2(0xb7c9dc, 0.004);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFShadowMap;
-export const light = new T.DirectionalLight(0xffdfb4, 3.2);
+export const light = new T.DirectionalLight(0xffedcd, 2.92);
 light.castShadow = true;
 Object.assign(light.shadow.camera, {
   left: -36,
@@ -15,7 +16,7 @@ Object.assign(light.shadow.camera, {
 });
 light.shadow.mapSize.set(1024, 1024);
 light.shadow.normalBias = 0.035;
-scene.add(light, light.target, new T.HemisphereLight(0xc0d9ff, 0x69769c, 1.52));
+scene.add(light, light.target, new T.HemisphereLight(0xb6d5ff, 0x69769c, 1.52));
 export const sky = new T.Mesh(
   new T.SphereGeometry(1600, 48, 32),
   new T.ShaderMaterial({
@@ -38,27 +39,13 @@ float sun=length(p-vec2(-.61,.12));
 vec3 haze=vec3(.87,.86,.83);
 vec3 col=mix(haze,vec3(.31,.56,.81),smoothstep(.01,.47,p.y));
 col+=.09*noise(p*vec2(6,60))+vec3(1.,.68,.34)*.24*exp(-sun*4.);
-for(int i=0;i<4;i++){
-float f=float(i);
-vec2 q=p*vec2(6.,1.3)+f*38.;
-q.x+=.09*sin(q.y*4.)+.025*noise(q*4.);
-float n=ridge(q);
-float peak=max(0.,.19-abs(p.x+.12)*.92);
-float y=.015-.079*f+(.32-n)*.45+(i==1?peak:0.)+.075*sin(p.x*8.+f*4.);
-if(p.y<y){
-float s=(ridge(q+vec2(.007,0))-n)*14.;
-float snow=smoothstep(-.27,.14,s+.27-2.6*(y-p.y)-.23*noise(q*45.));
-vec3 rock=mix(vec3(.13,.19,.28),vec3(.54,.51,.5),smoothstep(.0,.48,s));
-vec3 ice=mix(vec3(.52,.63,.77),vec3(1.,.95,.85),smoothstep(-.04,.42,s));
-col=mix(mix(rock,ice,snow),vec3(.72,.79,.87),clamp(.39-.12*f+1.9*(y-p.y),.1,.94));
-}}
-col+=vec3(1.,.77,.5)*.49*exp(-sun*7.);
+col+=vec3(1.,.77,.5)*.32*exp(-sun*7.);
 gl_FragColor=vec4(col,1.);}`,
   }),
 );
 scene.add(sky);
 export function illuminate(x, y, d) {
-  sky.position.set(x, y, -d);
+  sky.position.set(x,y,-d);mountains.position.set(.84*x,y,-d*.976);
   light.position.set(x - 60, y + 30, -d - 38);
   light.target.position.set(x, y - 4, -d - 14);
 }
