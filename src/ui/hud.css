@@ -182,3 +182,5 @@ button {
     visibility: hidden;
   }
 }
+
+#settings{position:absolute;bottom:2%;left:155px;background:#102131bb;padding:.55em;font:12px Arial;border-radius:6px;z-index:5}#settings summary{font-size:18px;cursor:pointer;list-style:none}#settings select{display:block;width:100%;margin:5px 0 12px;padding:4px}#settings[open]{width:148px}@media(pointer:coarse){#settings{bottom:82px}}
