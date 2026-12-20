@@ -8,3 +8,4 @@ Suite 2 à 13 · piste, ambiance, jeu et recette.
 6 · Simulation à 120 Hz, carving, sauts et collisions
 7 · Caméra amortie, FOV variable, sillage et poudreuse
 8 · Figures, switch, réceptions et multiplicateur FLOW
+9 · Portes, arrivée, chrono et HUD

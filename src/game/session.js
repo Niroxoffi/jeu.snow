@@ -4,6 +4,8 @@ import {fresh,step} from '../physics/run'
 import {pose} from '../player/rider'
 import {illuminate} from '../render/sky'
 import {stats,style} from './style'
+import {check} from './gates'
+import {hud} from '../ui/hud'
 let k
 const reset=()=>({...fresh(),...stats()})
 export let s=reset(),mode='run'
@@ -21,12 +23,13 @@ export function frame(dt){
 k=read()
 rest+=dt
 while(rest>=1/120){
-if(mode==='run'){event("tick",1/120);step(s,k,1/120,event)}
+if(mode==='run'){event("tick",1/120);step(s,k,1/120,event);check(s)}
 rest-=1/120
 }
-pose(s);illuminate(s.x,s.y,s.d)
+hud(s,mode);pose(s);illuminate(s.x,s.y,s.d)
 chase(s,mode==="run"?dt:0)
 
 }
+
 
 
