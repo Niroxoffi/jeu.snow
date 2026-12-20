@@ -5,3 +5,4 @@ Suite 2 à 13 · piste, ambiance, jeu et recette.
 4 · Sapins instanciés, Glades, roches et glace
 4b · Branches irrégulières et falaises localisées
 5 · Rider articulé à carreaux et planche cyan
+6 · Simulation à 120 Hz, carving, sauts et collisions

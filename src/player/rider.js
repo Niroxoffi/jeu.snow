@@ -8,7 +8,7 @@ canvas.width=canvas.height=256
 const ctx=canvas.getContext('2d')
 for(let i=0;i<2;i++){
 for(let j=0;j<8;j++){
-ctx.fillStyle=['#de3330','#172449','#f16b37','#162441','#e6ccb4','#146084','#c93227','#141a34'][j]
+ctx.fillStyle=['#ff1005','#172449','#f16b37','#162441','#ff4030','#146084','#c93227','#141a34'][j]
 ctx.fillRect(32*j,0,32,256)
 ctx.fillStyle='#141629';ctx.fillRect(32*j,0,3,256)
 }
