@@ -6,7 +6,7 @@ export const fresh = () => ({
   y: h(0, 0),
   v: 5.7,
   vx: 0,
-  vy: 0,
+  vy: -1.6,
   t: 0,
   turn: 0,
   fall: 0,

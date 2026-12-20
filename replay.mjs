@@ -19,7 +19,7 @@ export async function replay(p) {
     for (let i = 0; i < 12; i++) game.frame(0.05);
     key("Space", false);
     game.frame(0.05);
-    if (!game.s.air) throw Error("jump");
+    if (!game.s.air) throw Error("jump"+JSON.stringify(game.s));
     key("Enter");
     for(const x of [-1,0,1]){key("Enter");game.s.x=x;for(let i=0;i<1800&&game.mode==="run";i++){game.frame(.05);if(game.s.fall)throw Error(game.s.reason)}if(game.mode!=="end")throw Error("DNF")}key("Enter");let v = 0,
       air = 0,

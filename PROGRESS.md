@@ -17,3 +17,4 @@ Audit correctif · .qa/base.jpg, planches face à GO et bilan. Bord à 23 m prov
 15 · 448 m, cinq sondes verticales, F3, R local et reprise en fondu. Trois trajectoires passives sans chute, tronc frontal et effleurement testés. Comparatif GO/grab/arrivée/forêt · rider trop rond et flancs trop hauts.
 17 · Membres reliés aux hanches et épaules, pieds ancrés, carreaux et grab. Quatre vues contrôlées. Flancs abaissés. Écart · tissu et poses encore stylisés.
 19 · Éclairage par normale, pic recentré sur la référence. Quatre vues comparées, massifs encore plus lisses. Pic de triangles réduit de 1,82 M à 898 k.
+21 · Trois modèles et trois niveaux, rochers enneigés, normale neige, trace prolongée. Saut retesté après remise à zéro du pas de simulation. Forêt plus clairsemée que la planche.

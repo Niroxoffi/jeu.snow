@@ -1,3 +1,4 @@
+import {grain} from "../render/surface";
 import * as T from "three";
 import { scene } from "../core/view";
 export const sections = [
@@ -33,13 +34,13 @@ export function h(x, d) {
   return y+1.6*sin(x*.056)*sin(d*.046)+1.4*cos(x*.11+d*.09)*Math.min(1,abs(x)/38);
 }
 export function terrain() {
-  const snow = new T.MeshStandardMaterial({ color: 0xfff9f1, roughness: 0.89 });
+  const snow = new T.MeshStandardMaterial({ color: 0xfff9f1, roughness:.84,normalMap:grain(2048,1),normalScale:new T.Vector2(.29,.29) });
   snow.onBeforeCompile = (s) => {
     s.vertexShader =
       "varying vec3 ground;\n" +
       s.vertexShader.replace(
         "#include <begin_vertex>",
-        "#include <begin_vertex>\nground=position;",
+        "#include <begin_vertex>\nground=(modelMatrix*vec4(position,1.)).xyz;",
       );
     s.fragmentShader =
       "varying vec3 ground;\n" +
@@ -47,7 +48,7 @@ export function terrain() {
         "#include <color_fragment>",
         `#include <color_fragment>
 float grain=fract(sin(dot(floor(ground.xz*105.),vec2(12.9898,78.233)))*43758.);
-diffuseColor.rgb*=.95+.012*sin(ground.x*8.+sin(ground.z*2.))+.11*grain+step(.996,grain)*.6;`,
+diffuseColor.rgb*=.95+.012*sin(ground.x*8.+sin(ground.z*2.))+.06*grain+step(.998,grain)*.35;`,
       );
   };
   for (let z = -64; z < 1370; z += 64) {
@@ -55,7 +56,7 @@ diffuseColor.rgb*=.95+.012*sin(ground.x*8.+sin(ground.z*2.))+.11*grain+step(.996
       p = g.attributes.position;
     for (let i = 0; i < p.count; i++)
       p.setY(i, h(p.getX(i), z + 32 - p.getZ(i)));
-    g.computeVertexNormals();
+    for(let i=0;i<p.count;i++)g.attributes.uv.setXY(i,p.getX(i)/22,(z+32-p.getZ(i))/22);g.computeVertexNormals();
     const m = new T.Mesh(g, snow);
     m.position.z = -z - 32;
     m.receiveShadow = true;m.userData.snow=z;

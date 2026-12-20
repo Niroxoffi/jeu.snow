@@ -14,7 +14,7 @@ export let s = reset(),
   mode = "intro";
 controls((code) => {
   if(code==="KeyR"&&mode==="run"){recover(s);return}if (code === "KeyR" || code === "Enter") {
-    s = reset();
+    s = reset();rest=0;
     mode = "run";
   }
   if (code === "Escape")
@@ -38,7 +38,7 @@ export function frame(dt) {
       s.y = h(0, s.d);
       if (s.t >= 6) {
         mode = "run";
-        s = reset();
+        s = reset();rest=0;
       }
     } else if (mode === "run") {
       event("tick", 1 / 120);
@@ -48,7 +48,7 @@ export function frame(dt) {
     rest -= 1 / 120;
   }
   drift(s);
-  cull(s.d);
+  cull(s.d,s.x);
   hud(s, mode);
   pose(s,dt||.016);
   illuminate(s.x, s.y, s.d);
@@ -59,7 +59,7 @@ export function frame(dt) {
 
 import { h } from "../terrain/slope";
 document.querySelector("section").onclick = () => {
-  s = reset();
+  s = reset();rest=0;
   mode = "run";
 };
 import { audio } from "../audio/mix";
