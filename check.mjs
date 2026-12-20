@@ -31,8 +31,10 @@ try {
     );
   await p.screenshot({ path: ".qa/" + process.argv[2] + ".jpg" });
   if (+process.argv[2] >= 13) await (await import("./replay.mjs")).replay(p);
-  if (+process.argv[2]>=15)await (await import("./compare.mjs")).compare(p,process.argv[2]);
-  if (+process.argv[2]>=22)await (await import("./resolution.mjs")).verify(p);
+  if (+process.argv[2] >= 15)
+    await (await import("./compare.mjs")).compare(p, process.argv[2]);
+  if (+process.argv[2] >= 22)
+    await (await import("./resolution.mjs")).verify(p);
   if (+process.argv[2] === 14) {
     const phone = await browser.newPage({
       viewport: { width: 844, height: 390 },

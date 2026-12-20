@@ -1,4 +1,4 @@
-import {grain} from "../render/surface";
+import { grain } from "../render/surface";
 import * as T from "three";
 import { scene } from "../core/view";
 export const sections = [
@@ -27,14 +27,27 @@ export function h(x, d) {
       (0.00019 +
         0.00038 * exp(-(((d - 320) / 106) ** 2)) +
         0.00015 * sin(0.04 * d) ** 2) +
-    bank * .028 * sin(x*.095+d*.043)+.002*max(0,abs(x)-146)**2;
+    bank * 0.028 * sin(x * 0.095 + d * 0.043) +
+    0.002 * max(0, abs(x) - 146) ** 2;
   for (const lip of [146, 370, 526, 730, 933, 1130])
     if (abs(d - lip) < 32)
-      y += (lip === 526 ? 4.6 : 2.55) * exp(-(((d - lip) / 10) ** 2))*exp(-(((x-7*sin(lip))/15)**2));
-  return y+1.6*sin(x*.056)*sin(d*.046)+1.4*cos(x*.11+d*.09)*Math.min(1,abs(x)/38);
+      y +=
+        (lip === 526 ? 4.6 : 2.55) *
+        exp(-(((d - lip) / 10) ** 2)) *
+        exp(-(((x - 7 * sin(lip)) / 15) ** 2));
+  return (
+    y +
+    1.6 * sin(x * 0.056) * sin(d * 0.046) +
+    1.4 * cos(x * 0.11 + d * 0.09) * Math.min(1, abs(x) / 38)
+  );
 }
 export function terrain() {
-  const snow = new T.MeshStandardMaterial({ color: 0xfff9f1, roughness:.84,normalMap:grain(2048,1),normalScale:new T.Vector2(.29,.29) });
+  const snow = new T.MeshStandardMaterial({
+    color: 0xfff9f1,
+    roughness: 0.84,
+    normalMap: grain(2048, 1),
+    normalScale: new T.Vector2(0.29, 0.29),
+  });
   snow.onBeforeCompile = (s) => {
     s.vertexShader =
       "varying vec3 ground;\n" +
@@ -56,10 +69,13 @@ diffuseColor.rgb*=.95+.012*sin(ground.x*8.+sin(ground.z*2.))+.06*grain+step(.998
       p = g.attributes.position;
     for (let i = 0; i < p.count; i++)
       p.setY(i, h(p.getX(i), z + 32 - p.getZ(i)));
-    for(let i=0;i<p.count;i++)g.attributes.uv.setXY(i,p.getX(i)/22,(z+32-p.getZ(i))/22);g.computeVertexNormals();
+    for (let i = 0; i < p.count; i++)
+      g.attributes.uv.setXY(i, p.getX(i) / 22, (z + 32 - p.getZ(i)) / 22);
+    g.computeVertexNormals();
     const m = new T.Mesh(g, snow);
     m.position.z = -z - 32;
-    m.receiveShadow = true;m.userData.snow=z;
+    m.receiveShadow = true;
+    m.userData.snow = z;
     scene.add(m);
   }
 }

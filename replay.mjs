@@ -19,9 +19,19 @@ export async function replay(p) {
     for (let i = 0; i < 12; i++) game.frame(0.05);
     key("Space", false);
     game.frame(0.05);
-    if (!game.s.air) throw Error("jump"+JSON.stringify(game.s));
+    if (!game.s.air) throw Error("jump" + JSON.stringify(game.s));
     key("Enter");
-    for(const x of [-1,0,1]){key("Enter");game.s.x=x;for(let i=0;i<1800&&game.mode==="run";i++){game.frame(.05);if(game.s.fall)throw Error(game.s.reason)}if(game.mode!=="end")throw Error("DNF")}key("Enter");let v = 0,
+    for (const x of [-1, 0, 1]) {
+      key("Enter");
+      game.s.x = x;
+      for (let i = 0; i < 1800 && game.mode === "run"; i++) {
+        game.frame(0.05);
+        if (game.s.fall) throw Error(game.s.reason);
+      }
+      if (game.mode !== "end") throw Error("DNF");
+    }
+    key("Enter");
+    let v = 0,
       air = 0,
       crashes = 0,
       draws = 0,
@@ -33,6 +43,8 @@ export async function replay(p) {
       air = Math.max(air, s.air);
       if (s.fall) crashes++;
       if (i % 25 === 0 || game.mode === "end") {
+        renderer.info.autoReset = false;
+        renderer.info.reset();
         broadcast(s);
         draw(s);
         draws++;

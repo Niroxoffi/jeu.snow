@@ -19,3 +19,4 @@ Audit correctif · .qa/base.jpg, planches face à GO et bilan. Bord à 23 m prov
 19 · Éclairage par normale, pic recentré sur la référence. Quatre vues comparées, massifs encore plus lisses. Pic de triangles réduit de 1,82 M à 898 k.
 21 · Trois modèles et trois niveaux, rochers enneigés, normale neige, trace prolongée. Saut retesté après remise à zéro du pas de simulation. Forêt plus clairsemée que la planche.
 22 · Capture native 3840 × 2160 vérifiée, SMAA Ultra et 4K. Environ 21 i/s sur 12 images High headless 800 × 450. Cible 60 non validée.
+24 · CSM Ultra/4K, rotations volontaires et porte manquée vérifiées. Build et hors ligne OK. Restent rendu photographique, matériaux de roche et écorce, animations et optimisation GPU. Vues de comparaison mises en pose, sans vidéo.

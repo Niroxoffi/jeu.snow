@@ -1,4 +1,5 @@
-import {debug} from "../ui/debug";import {recover} from "../physics/contact";
+import { debug } from "../ui/debug";
+import { recover } from "../physics/contact";
 import { chase } from "../render/chase";
 import { controls, read } from "../core/input";
 import { fresh, step } from "../physics/run";
@@ -13,8 +14,13 @@ const reset = () => ({ ...fresh(), ...stats() });
 export let s = reset(),
   mode = "intro";
 controls((code) => {
-  if(code==="KeyR"&&mode==="run"){recover(s);return}if (code === "KeyR" || code === "Enter") {
-    s = reset();rest=0;
+  if (code === "KeyR" && mode === "run") {
+    recover(s);
+    return;
+  }
+  if (code === "KeyR" || code === "Enter") {
+    s = reset();
+    rest = 0;
     mode = "run";
   }
   if (code === "Escape")
@@ -38,7 +44,8 @@ export function frame(dt) {
       s.y = h(0, s.d);
       if (s.t >= 6) {
         mode = "run";
-        s = reset();rest=0;
+        s = reset();
+        rest = 0;
       }
     } else if (mode === "run") {
       event("tick", 1 / 120);
@@ -48,18 +55,22 @@ export function frame(dt) {
     rest -= 1 / 120;
   }
   drift(s);
-  cull(s.d,s.x);
+  cull(s.d, s.x);
   hud(s, mode);
-  pose(s,dt||.016);
+  pose(s, mode === "pause" ? 0 : dt || 0.016);
   illuminate(s.x, s.y, s.d);
   chase(s, mode === "run" ? dt : 0);
   screen(s, mode);
-  debug(s);if(mode==="run")document.querySelector("canvas").style.opacity=1-s.fade;audio(s, mode);
+  debug(s);
+  if (mode === "run")
+    document.querySelector("canvas").style.opacity = 1 - s.fade;
+  audio(s, mode);
 }
 
 import { h } from "../terrain/slope";
 document.querySelector("section").onclick = () => {
-  s = reset();rest=0;
+  s = reset();
+  rest = 0;
   mode = "run";
 };
 import { audio } from "../audio/mix";

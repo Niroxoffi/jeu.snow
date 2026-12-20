@@ -41,7 +41,8 @@ export function style(s, k, name, dt) {
     }
   }
   if (name === "air") {
-    if(s.air>.18)s.spin += k.axis * dt * 4.8;
+    if (s.air > 0.04 && Math.abs(k.axis) < 0.12) s.neutral = true;
+    if (s.air > 0.18 && (s.manual || s.neutral)) s.spin += k.axis * dt * 4.8;
     if (k.flip) s.flip += dt * 5.6;
     s.grab = !!k.grab;
     s.held ||= s.grab;
@@ -50,15 +51,21 @@ export function style(s, k, name, dt) {
     s.message = "PUMP +5 KM/H";
     s.until = s.t + 1;
   }
-  if (name === "land") {s.landAt=s.t+.22;
+  if (name === "land") {
+    s.landAt = s.t + 0.22;
     const half = Math.round(s.spin / Math.PI),
       full = Math.round(s.flip / (2 * Math.PI));
     const error = Math.max(
       Math.abs(s.spin - half * Math.PI),
       Math.abs(s.flip - full * 2 * Math.PI),
     );
-    s.angle=error*180/Math.PI;if(s.air>.32&&error>1.20){s.reason="rotation inachevée";name="crash"}else if(error>.8){s.v*=.91}
-    else {
+    s.angle = (error * 180) / Math.PI;
+    if (s.air > 0.32 && error > 1.2) {
+      s.reason = "rotation inachevée";
+      name = "crash";
+    } else if (error > 0.8) {
+      s.v *= 0.91;
+    } else {
       if (s.air > 0.46) {
         const label = [
           error < 0.26 ? "PERFECT" : "CLEAN",
@@ -85,7 +92,13 @@ export function style(s, k, name, dt) {
     }
   }
   if (name === "land" || name === "crash")
-    Object.assign(s, { spin: 0, flip: 0, held: false, grab: false });
+    Object.assign(s, {
+      spin: 0,
+      flip: 0,
+      neutral: false,
+      held: false,
+      grab: false,
+    });
   if (name === "crash")
     Object.assign(s, {
       flow: 0,

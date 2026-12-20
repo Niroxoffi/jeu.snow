@@ -1,9 +1,12 @@
-import {SMAAPass} from "three/addons/postprocessing/SMAAPass.js";
+import { shadows } from "./cascades";
+import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
 import * as T from "three";
 import { renderer, scene, camera } from "../core/view";
 import { tier } from "../core/quality";
 const target = new T.WebGLRenderTarget(1, 1, { samples: 2 });
-const aa=new SMAAPass(),clean=new T.WebGLRenderTarget(1,1);const lens = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const aa = new SMAAPass(),
+  clean = new T.WebGLRenderTarget(1, 1);
+const lens = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const screen = new T.Mesh(
   new T.PlaneGeometry(2, 2),
   new T.ShaderMaterial({
@@ -24,14 +27,23 @@ c/=6.;vec2 px=1./vec2(textureSize(frame,0));vec3 bloom=vec3(0.);for(int j=0;j<4;
   }),
 );
 export function draw(s) {
+  shadows(tier >= 3);
   if (tier < 2) {
     renderer.render(scene, camera);
     return;
   }
   target.setSize(renderer.domElement.width, renderer.domElement.height);
-  screen.material.uniforms.amount.value = Math.max(0,s.v - 25) * 0.00072;
+  screen.material.uniforms.amount.value = Math.max(0, s.v - 25) * 0.00072;
   renderer.setRenderTarget(target);
   renderer.render(scene, camera);
-  if(tier>=3){if(clean.width!==target.width||clean.height!==target.height){clean.setSize(target.width,target.height);aa.setSize(target.width,target.height)}aa.render(renderer,clean,target);screen.material.uniforms.frame.value=clean.texture}else screen.material.uniforms.frame.value=target.texture;renderer.setRenderTarget(null);
+  if (tier >= 3) {
+    if (clean.width !== target.width || clean.height !== target.height) {
+      clean.setSize(target.width, target.height);
+      aa.setSize(target.width, target.height);
+    }
+    aa.render(renderer, clean, target);
+    screen.material.uniforms.frame.value = clean.texture;
+  } else screen.material.uniforms.frame.value = target.texture;
+  renderer.setRenderTarget(null);
   renderer.render(screen, lens);
 }

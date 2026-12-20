@@ -7,7 +7,10 @@ const count = 620,
 for (const g of [trail, dust]) {
   g.setAttribute(
     "position",
-    new T.BufferAttribute(new Float32Array((g===trail?10000:count)*3), 3),
+    new T.BufferAttribute(
+      new Float32Array((g === trail ? 10000 : count) * 3),
+      3,
+    ),
   );
   g.setDrawRange(0, 0);
 }
@@ -19,7 +22,8 @@ const powder = new T.Points(
   dust,
   new T.PointsMaterial({
     color: 0xffffff,
-    size: 0.24,map:sprite(),
+    size: 0.24,
+    map: sprite(),
     transparent: true,
     opacity: 0.35,
     depthWrite: false,
@@ -34,7 +38,7 @@ export function chase(s, dt) {
   const { x, y, d, v, turn } = s,
     a = 1 - Math.exp(-7 * dt);
   const back = 4.45 + 0.036 * v + Math.min(s.air, 1);
-  if (!prev || Math.abs(prev.x-x)>5 || prev.d > d || d === 0) {
+  if (!prev || Math.abs(prev.x - x) > 5 || prev.d > d || d === 0) {
     camera.position.set(x, y + 2.35, back - d);
     prev = null;
     index = n = 0;
@@ -72,7 +76,8 @@ export function chase(s, dt) {
     p.setY(i, p.getY(i) + dt * 0.7);
   if (!s.air)
     for (let i = 0; i < (prev?.air ? 165 : 5 + Math.abs(turn) * 27); i++) {
-      const spread = Math.random() * ((prev?.air?2.3:.32) + Math.abs(turn) * 1.4);
+      const spread =
+        Math.random() * ((prev?.air ? 2.3 : 0.32) + Math.abs(turn) * 1.4);
       p.setXYZ(
         n,
         x + (Math.random() - 0.5) * spread - turn * spread,
@@ -86,4 +91,14 @@ export function chase(s, dt) {
   prev = { x, y, d, air: s.air };
 }
 
-function sprite(){const c=document.createElement("canvas");c.width=c.height=64;const ctx=c.getContext("2d"),g=ctx.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"white");g.addColorStop(1,"#ffffff00");ctx.fillStyle=g;ctx.fillRect(0,0,64,64);return new T.CanvasTexture(c)}
+function sprite() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const ctx = c.getContext("2d"),
+    g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, "white");
+  g.addColorStop(1, "#ffffff00");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  return new T.CanvasTexture(c);
+}

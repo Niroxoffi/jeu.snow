@@ -1,4 +1,4 @@
-import {mountains} from "./massifs";
+import { mountains } from "./massifs";
 import * as T from "three";
 import { scene, renderer } from "../core/view";
 scene.fog = new T.FogExp2(0xb7c9dc, 0.004);
@@ -45,7 +45,8 @@ gl_FragColor=vec4(col,1.);}`,
 );
 scene.add(sky);
 export function illuminate(x, y, d) {
-  sky.position.set(x,y,-d);mountains.position.set(.84*x,y,-d*.976);
+  sky.position.set(x, y, -d);
+  mountains.position.set(0.84 * x, y, -d * 0.976);
   light.position.set(x - 60, y + 30, -d - 38);
   light.target.position.set(x, y - 4, -d - 14);
 }

@@ -183,4 +183,42 @@ button {
   }
 }
 
-#settings{position:absolute;bottom:2%;left:155px;background:#102131bb;padding:.55em;font:12px Arial;border-radius:6px;z-index:5}#settings summary{font-size:18px;cursor:pointer;list-style:none}#settings select{display:block;width:100%;margin:5px 0 12px;padding:4px}#settings[open]{width:148px}@media(pointer:coarse){#settings{bottom:82px}}
+#settings {
+  position: absolute;
+  bottom: 2%;
+  left: 155px;
+  background: #102131bb;
+  padding: 0.55em;
+  font: 12px Arial;
+  border-radius: 6px;
+  z-index: 5;
+}
+#settings summary {
+  font-size: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+#settings select {
+  display: block;
+  width: 100%;
+  margin: 5px 0 12px;
+  padding: 4px;
+}
+#settings[open] {
+  width: 148px;
+}
+@media (pointer: coarse) {
+  #settings {
+    bottom: 82px;
+  }
+}
+
+label:not(:hover):not(:focus-within) {
+  opacity: 0.46 !important;
+}
+#settings:not([open]) {
+  opacity: 0.55;
+}
+#settings[open] {
+  bottom: 10%;
+}
