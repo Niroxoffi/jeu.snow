@@ -1,0 +1,50 @@
+import * as T from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {scene} from '../core/view'
+import {h,center} from './slope'
+let seed=731
+const rand=()=> (seed=seed*16807%2147483647)/2147483647
+export const obstacles=[]
+function pine(){
+const parts=[]
+function layer(r,b,y,color){
+const g=new T.ConeGeometry(r,b,9,2).toNonIndexed(),p=g.attributes.position,c=[]
+for(let i=0;i<p.count;i++){
+const x=p.getX(i),z=p.getZ(i)
+p.setY(i,p.getY(i)+y+.15*Math.sin(16*x+z*13))
+c.push(...new T.Color(color).toArray())
+}
+g.computeVertexNormals()
+g.setAttribute('color',new T.Float32BufferAttribute(c,3))
+parts.push(g)
+}
+layer(.23,8,4,0x382a26)
+for(let i=0;i<11;i++){
+const r=1.6-.115*i,y=2+i*.55
+layer(r,1.45,y,0x283740)
+layer(r*.96,1.4,y+.19,0xe3ecf4)
+}
+return mergeGeometries(parts)
+}
+const tree=pine(),stone=new T.DodecahedronGeometry(1,0)
+const mat=new T.MeshStandardMaterial({vertexColors:true}),rock=new T.MeshStandardMaterial({color:0x736e69,flatShading:true}),ice=new T.MeshStandardMaterial({color:0xabcee2})
+for(let z=0;z<1370;z+=80){
+const forest=z>=800&&z<1120
+for(let type=0;type<3;type++){
+const count=type===0?(forest?222:49):type===1?22:9
+const mesh=new T.InstancedMesh(type?stone:tree,[mat,rock,ice][type],count)
+for(let i=0;i<count;i++){
+const d=z+rand()*80,k=.53+rand()*.83
+const x=center(d)+(i%2?1:-1)*((type===2?34:forest?5:11)+rand()*36)
+const obj=new T.Object3D()
+obj.position.set(x,h(x,d)-.32,-d)
+obj.rotation.y=rand()*6
+obj.scale.set(...(type===2?[9,10+rand()*15,11]:type?[3*k,2*k,2*k]:[k,k,k]))
+obj.updateMatrix()
+mesh.setMatrixAt(i,obj.matrix)
+obstacles.push({x,d,r:type===2?9:type?2*k:.63*k})
+}
+mesh.castShadow=mesh.receiveShadow=true
+scene.add(mesh)
+}
+}

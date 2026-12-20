@@ -23,7 +23,7 @@ for(int i=0;i<7;i++){n+=w*abs(noise(p)-.5);p=mat2(1.7,-1.2,1.2,1.7)*p+13.;w*=.54
 return n;}
 void main(){
 vec3 ray=normalize(v);
-vec2 p=vec2(atan(ray.x,-ray.z),asin(ray.y)+.22);
+vec2 p=vec2(atan(ray.x,-ray.z),asin(ray.y)+.17);
 float sun=length(p-vec2(-.61,.12));
 vec3 haze=vec3(.87,.86,.83);
 vec3 col=mix(haze,vec3(.31,.56,.81),smoothstep(.01,.47,p.y));
@@ -31,9 +31,9 @@ col+=.09*noise(p*vec2(6,60))+vec3(1.,.68,.34)*.24*exp(-sun*4.);
 for(int i=0;i<4;i++){
 float f=float(i);
 vec2 q=p*vec2(6.,3.)+f*38.;
-q.x+=.38*sin(q.y*4.)+.24*noise(q*4.);
+q.x+=.09*sin(q.y*4.)+.09*noise(q*4.);
 float n=ridge(q);
-float peak=max(0.,.24-abs(p.x+.12)*.92);
+float peak=max(0.,.19-abs(p.x+.12)*.92);
 float y=.09-.097*f+(.32-n)*.45+(i==1?peak:0.)+.075*sin(p.x*8.+f*4.);
 if(p.y<y){
 float s=(ridge(q+vec2(.007,0))-n)*14.;
