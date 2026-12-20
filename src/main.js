@@ -6,3 +6,4 @@ last=now
 renderer.render(scene,camera)
 document.querySelector('#load')?.remove()
 })
+import './game/start'
