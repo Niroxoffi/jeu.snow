@@ -13,3 +13,4 @@ meter::-webkit-meter-optimum-value{background:#e8472b}
 @media(pointer:coarse){footer{bottom:90px}}
 section{position:absolute;right:4%;bottom:6%}button{color:white;background:#142334dc;padding:12px 22px;border:none;border-left:4px solid #e8472b;font-weight:bold;cursor:pointer}.end{inset:50% auto auto 50%;transform:translate(-50%,-50%);background:#102131e8;padding:2em;width:min(78vw,420px);max-height:76vh;overflow:auto}.end div{padding:6px;border-bottom:1px solid #fff4}.end b{float:right}.end button{margin-top:20px;background:#e8472b}
 @media(pointer:coarse){label{bottom:83px!important}}
+.end{padding:1.2em;box-sizing:border-box;max-height:92vh;font-size:clamp(12px,2.4vh,18px)}.end div{display:flex;justify-content:space-between}.end b{font:inherit}.end h1{margin:.2em 0}.end button{margin-top:8px}

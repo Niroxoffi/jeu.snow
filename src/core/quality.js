@@ -3,7 +3,7 @@ import {light} from '../render/sky'
 export let tier=(navigator.hardwareConcurrency<=4||matchMedia('(pointer:coarse)').matches)?1:2
 function apply(){
 renderer.setPixelRatio([.65,.85,Math.min(devicePixelRatio,1.35)][tier])
-light.shadow.mapSize.setScalar([512,1024,2048][tier])
+light.shadow.mapSize.setScalar([512,768,1024][tier])
 light.shadow.map?.dispose();light.shadow.map=null
 renderer.domElement.dataset.quality=['Low','Medium','High'][tier]
 }

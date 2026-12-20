@@ -6,7 +6,7 @@ renderer.shadowMap.type=T.PCFShadowMap
 export const light=new T.DirectionalLight(0xffdfb4,3.2)
 light.castShadow=true
 Object.assign(light.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:170})
-light.shadow.mapSize.set(2048,2048)
+light.shadow.mapSize.set(1024,1024)
 light.shadow.normalBias=.035
 scene.add(light,light.target,new T.HemisphereLight(0xc0d9ff,0x69769c,1.52))
 export const sky=new T.Mesh(new T.SphereGeometry(1600,48,32),new T.ShaderMaterial({

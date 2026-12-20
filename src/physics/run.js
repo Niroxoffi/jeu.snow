@@ -3,7 +3,7 @@ import {obstacles} from '../terrain/decor'
 export const fresh=()=>({x:0,d:0,y:h(0,0),v:5.7,vx:0,vy:0,t:0,turn:0,fall:0,air:0,charge:0,spin:0,flip:0})
 export function step(s,k,dt,event){
 s.t+=dt
-if(s.fall>0){s.fall=Math.max(0,s.fall-dt);if(!s.fall){s.x*=.35;s.y=h(s.x,s.d);s.v=7}return}
+if(s.fall>0){s.fall=Math.max(0,s.fall-dt);if(!s.fall){s.x=0;s.y=h(s.x,s.d);s.v=7}return}
 const slope=(h(s.x,s.d-1)-h(s.x,s.d+1))*.5
 s.turn+=(k.axis-s.turn)*(1-Math.exp(-7*dt))
 if(!s.air){
