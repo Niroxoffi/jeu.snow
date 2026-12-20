@@ -51,3 +51,16 @@ light.position.set(x-60,y+30,-d-38)
 light.target.position.set(x,y-4,-d-14)
 }
 illuminate(0,0,0)
+// Cache the static skyline once on the GPU. The camera always looks downhill.
+const target=new T.WebGLRenderTarget(2048,1024,{depthBuffer:false})
+const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+vertexShader:'varying vec3 v;void main(){v=vec3(position.xy*vec2(2.6,1.6),-1.);gl_Position=vec4(position.xy,0.,1.);}',
+fragmentShader:sky.material.fragmentShader
+}))
+renderer.setRenderTarget(target)
+renderer.render(quad,new T.OrthographicCamera(-1,1,1,-1,0,2))
+renderer.setRenderTarget(null)
+quad.geometry.dispose();quad.material.dispose()
+sky.material.uniforms={panorama:{value:target.texture}}
+sky.material.fragmentShader='varying vec3 v;uniform sampler2D panorama;void main(){gl_FragColor=texture2D(panorama,clamp(.5+v.xy/max(1.,-v.z)/vec2(5.2,3.2),0.,1.));}'
+

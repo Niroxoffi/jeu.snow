@@ -11,3 +11,4 @@ Suite 2 à 13 · piste, ambiance, jeu et recette.
 9 · Portes, arrivée, chrono et HUD
 10 · Survol, départ et bilan par section
 11 · Mix Web Audio, volume et caméra de survol stabilisée
+12 · Cache GPU du panorama, visibilité par tronçon et qualité adaptative

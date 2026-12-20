@@ -27,7 +27,7 @@ while(rest>=1/120){
 if(mode==='intro'){s.t+=1/120;s.d=s.t*9;s.y=h(0,s.d);if(s.t>=6){mode='run';s=reset()}}else if(mode==='run'){event("tick",1/120);step(s,k,1/120,event);check(s)}
 rest-=1/120
 }
-hud(s,mode);pose(s);illuminate(s.x,s.y,s.d)
+cull(s.d);hud(s,mode);pose(s);illuminate(s.x,s.y,s.d)
 chase(s,mode==="run"?dt:0);screen(s,mode);audio(s,mode)
 
 }
@@ -38,3 +38,4 @@ chase(s,mode==="run"?dt:0);screen(s,mode);audio(s,mode)
 import {h} from '../terrain/slope'
 document.querySelector('section').onclick=()=>{s=reset();mode='run'}
 import {audio} from '../audio/mix'
+import {cull} from '../terrain/decor'

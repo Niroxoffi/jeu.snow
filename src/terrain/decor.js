@@ -45,7 +45,8 @@ mesh.setMatrixAt(i,obj.matrix)
 obstacles.push({x,d,r:type===2?9:type?2*k:.63*k})
 }
 mesh.castShadow=mesh.receiveShadow=true
-scene.add(mesh)
+mesh.userData.chunk=z;scene.add(mesh)
 }
 }
 
+export function cull(d){for(const m of scene.children){const z=m.userData.chunk;if(z!=null)m.visible=z>d-125&&z<d+280}}

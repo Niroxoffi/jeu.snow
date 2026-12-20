@@ -9,5 +9,6 @@ for(const e of ['pageerror','console'])p.on(e,m=>{if(e==='pageerror'||m.type()==
 await p.goto(server.resolvedUrls.local[0])
 await p.waitForSelector('#load',{state:'detached',timeout:20000})
 if(+process.argv[2]>=11)await p.keyboard.press('Enter')
+if(+process.argv[2]>=12)console.log(await p.evaluate(async()=>{let t=performance.now();for(let i=0;i<12;i++)await new Promise(requestAnimationFrame);return [12000/(performance.now()-t),document.querySelector('canvas').dataset.quality]}))
 await p.screenshot({path:'.qa/'+process.argv[2]+'.jpg'})
 }finally{await browser.close();await server.close()}
