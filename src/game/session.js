@@ -1,4 +1,4 @@
-import {camera} from '../core/view'
+import {chase} from '../render/chase'
 import {controls,read} from '../core/input'
 import {fresh,step} from '../physics/run'
 import {pose} from '../player/rider'
@@ -22,6 +22,7 @@ if(mode==='run')step(s,k,1/120,event)
 rest-=1/120
 }
 pose(s);illuminate(s.x,s.y,s.d)
-camera.position.set(s.x,s.y+2.25,4.2-s.d)
-camera.rotation.x=-.26
+chase(s,mode==="run"?dt:0)
+
 }
+
