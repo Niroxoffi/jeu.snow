@@ -22,7 +22,7 @@ const next=s.y+s.vy*dt
 if(next>floor+(s.air?0:.0015)){
 s.air+=dt;s.y=next
 }else{
-if(s.air>.12)event('land')
+if(s.air>0)event('land')
 s.vy=(floor-s.y)/dt
 if(s.air)s.vy=(h(s.x+s.vx*.01,s.d+speed*.01)-floor)*100
 s.air=0;s.y=floor

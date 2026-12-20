@@ -41,9 +41,9 @@ part(a,coat,0,-.433,-.058,.09,.19,.09).rotation.x=.29
 part(a,black,0,-.62,-.116,.074,.117,.075)
 return a
 })
-export function pose({x,d,y,turn=0,spin=0,flip=0,grab=false,charge=0,fall=0}){
+export function pose({x,d,y,switch:reverse,turn=0,spin=0,flip=0,grab=false,charge=0,fall=0}){
 rider.position.set(x,y+.035,-d)
-rider.rotation.set(Math.atan((h(x,d+1)-h(x,d-1))/2)+flip,.76-turn*.8+spin,-.12*turn+Math.min(1,fall*4)*1.5,'XYZ')
+rider.rotation.set(Math.atan((h(x,d+1)-h(x,d-1))/2)+flip,(reverse?-.76:.76)-turn*.8+spin,-.12*turn+Math.min(1,fall*4)*1.5,'XYZ')
 body.rotation.set(-.31-charge*.43-(grab?.75:0),-.59,-turn*.43)
 arms.forEach((a,i)=>{a.rotation.z=(i?1:-1)*(.59+Math.abs(turn)*.48)+turn*.34;a.rotation.x=grab?.24:-.47+.25*Math.sin(d*.18+i)})
 }
