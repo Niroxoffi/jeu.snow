@@ -50,7 +50,7 @@ export function frame(dt) {
   drift(s);
   cull(s.d);
   hud(s, mode);
-  pose(s);
+  pose(s,dt||.016);
   illuminate(s.x, s.y, s.d);
   chase(s, mode === "run" ? dt : 0);
   screen(s, mode);

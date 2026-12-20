@@ -50,7 +50,7 @@ export function style(s, k, name, dt) {
     s.message = "PUMP +5 KM/H";
     s.until = s.t + 1;
   }
-  if (name === "land") {
+  if (name === "land") {s.landAt=s.t+.22;
     const half = Math.round(s.spin / Math.PI),
       full = Math.round(s.flip / (2 * Math.PI));
     const error = Math.max(
