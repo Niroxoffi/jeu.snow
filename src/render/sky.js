@@ -30,11 +30,11 @@ vec3 col=mix(haze,vec3(.31,.56,.81),smoothstep(.01,.47,p.y));
 col+=.09*noise(p*vec2(6,60))+vec3(1.,.68,.34)*.24*exp(-sun*4.);
 for(int i=0;i<4;i++){
 float f=float(i);
-vec2 q=p*vec2(6.,3.)+f*38.;
-q.x+=.09*sin(q.y*4.)+.09*noise(q*4.);
+vec2 q=p*vec2(6.,1.3)+f*38.;
+q.x+=.09*sin(q.y*4.)+.025*noise(q*4.);
 float n=ridge(q);
 float peak=max(0.,.19-abs(p.x+.12)*.92);
-float y=.09-.097*f+(.32-n)*.45+(i==1?peak:0.)+.075*sin(p.x*8.+f*4.);
+float y=.015-.079*f+(.32-n)*.45+(i==1?peak:0.)+.075*sin(p.x*8.+f*4.);
 if(p.y<y){
 float s=(ridge(q+vec2(.007,0))-n)*14.;
 float snow=smoothstep(-.27,.14,s+.27-2.6*(y-p.y)-.23*noise(q*45.));

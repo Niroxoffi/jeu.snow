@@ -21,8 +21,8 @@ parts.push(g)
 layer(.23,8,4,0x382a26)
 for(let i=0;i<11;i++){
 const r=1.6-.115*i,y=2+i*.55
-layer(r,1.45,y,0x283740)
-layer(r*.96,1.4,y+.19,0xe3ecf4)
+for(let j=0;j<6;j++){const a=j*1.047+i*2.4;const L=r*(.74+.36*rand()); for(let snow=0;snow<2;snow++){const g=new T.OctahedronGeometry(1).scale(L*.63,.19,.38*r).rotateZ(-.42).translate(.47*L,y+snow*.17,0).rotateY(a);const c=new T.Color(snow?0xf3f4fa:0x374245);g.setAttribute("color",new T.Float32BufferAttribute(Array(24).fill(c.toArray()).flat(),3));parts.push(g)}}
+layer(r*.39,1.73,y+.19,0xe3ecf4)
 }
 return mergeGeometries(parts)
 }
@@ -31,7 +31,7 @@ const mat=new T.MeshStandardMaterial({vertexColors:true}),rock=new T.MeshStandar
 for(let z=0;z<1370;z+=80){
 const forest=z>=800&&z<1120
 for(let type=0;type<3;type++){
-const count=type===0?(forest?222:49):type===1?22:9
+if(type===2 && !(z>=240&&z<400||z>=640&&z<800))continue; const count=type===0?(forest?222:49):type===1?22:9
 const mesh=new T.InstancedMesh(type?stone:tree,[mat,rock,ice][type],count)
 for(let i=0;i<count;i++){
 const d=z+rand()*80,k=.53+rand()*.83
@@ -39,7 +39,7 @@ const x=center(d)+(i%2?1:-1)*((type===2?34:forest?5:11)+rand()*36)
 const obj=new T.Object3D()
 obj.position.set(x,h(x,d)-.32,-d)
 obj.rotation.y=rand()*6
-obj.scale.set(...(type===2?[9,10+rand()*15,11]:type?[3*k,2*k,2*k]:[k,k,k]))
+obj.scale.set(...(type===2?[9,5+rand()*7,11]:type?[3*k,2*k,2*k]:[k,k,k]))
 obj.updateMatrix()
 mesh.setMatrixAt(i,obj.matrix)
 obstacles.push({x,d,r:type===2?9:type?2*k:.63*k})
@@ -48,3 +48,4 @@ mesh.castShadow=mesh.receiveShadow=true
 scene.add(mesh)
 }
 }
+
